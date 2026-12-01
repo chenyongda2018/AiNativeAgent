@@ -1,0 +1,28 @@
+chat/ui/src/commonMain/kotlin/com/yongda/ainativeagent/chat/ui/components/MessageList.kt
+  s_ef59ccf27f2e57::t_ebd207d741c7ea 261,266-280,282,284-298
+  s_ef59ccf27f2e57::t_c0ab8363428be6 4
+chat/ui/src/commonMain/kotlin/com/yongda/ainativeagent/chat/ui/theme/ChatTheme.kt
+  s_ef59ccf27f2e57::t_22ef2815211964 68
+chat/ui/src/commonMain/kotlin/com/yongda/ainativeagent/chat/ui/components/InputBar.kt
+  s_ef59ccf27f2e57::t_450890736781de 235,237-239,241,243-247,249-269
+  s_ef59ccf27f2e57::t_037ac9268ded45 182
+  s_ef59ccf27f2e57::t_d38368a8253bac 70
+  s_ef59ccf27f2e57::t_8c3fa0ccb0bedc 78
+  s_ef59ccf27f2e57::t_107d30a739fc86 222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0d0d29fd7522f5535338c12d340c760f3bd9839a",
+  "prompts": {},
+  "sessions": {
+    "s_ef59ccf27f2e57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d33b33f2-3178-47f0-9451-c0f651de7109",
+        "model": "codex/gpt-6.2-sol"
+      },
+      "human_author": "chenyongda2018 <chenchenyongda@gmail.com>"
+    }
+  }
+}
