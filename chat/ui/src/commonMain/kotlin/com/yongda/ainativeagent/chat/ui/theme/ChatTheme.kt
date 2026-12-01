@@ -65,7 +65,7 @@ object ChatTactileTokens {
     val radiusLarge: Dp = 16.dp
     val radiusPanel: Dp = 24.dp
     val toolbarControl: Dp = 40.dp
-    val composerControl: Dp = 40.dp
+    val composerControl: Dp = 32.dp
     val minimumTouchTarget: Dp = 44.dp
     val elevationRaised: Dp = 2.dp
     val elevationFloating: Dp = 10.dp
