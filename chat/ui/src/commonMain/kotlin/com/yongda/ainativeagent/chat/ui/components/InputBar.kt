@@ -67,7 +67,7 @@ internal fun InputBar(
             .fillMaxWidth()
             .navigationBarsPadding()
             .imePadding()
-            .padding(start = 12.dp, top = 6.dp, end = 12.dp, bottom = 10.dp),
+            .padding(start = 12.dp, top = 4.dp, end = 12.dp, bottom = 6.dp),
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
@@ -75,7 +75,7 @@ internal fun InputBar(
             color = ChatTheme.colors.dockSurface,
             border = BorderStroke(1.dp, ChatTheme.colors.borderInteractive),
         ) {
-            Column(modifier = Modifier.padding(start = 14.dp, top = 13.dp, end = 10.dp, bottom = 9.dp)) {
+            Column(modifier = Modifier.padding(start = 14.dp, top = 5.dp, end = 10.dp, bottom = 4.dp)) {
                 BasicTextField(
                     value = text,
                     onValueChange = { text = it },
@@ -103,8 +103,6 @@ internal fun InputBar(
                         }
                     },
                 )
-
-                Spacer(Modifier.height(7.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -181,7 +179,7 @@ private fun UtilityControl(
                     imageVector = icon,
                     contentDescription = null,
                     tint = ChatTheme.colors.textSecondary,
-                    modifier = Modifier.size(19.dp),
+                    modifier = Modifier.size(16.dp),
                 )
             }
         }
@@ -221,7 +219,7 @@ private fun PrimaryComposerControl(
                 Icon(
                     imageVector = if (isStreaming) Icons.Default.Stop else Icons.Default.ArrowUpward,
                     contentDescription = null,
-                    modifier = Modifier.size(if (isStreaming) 15.dp else 19.dp),
+                    modifier = Modifier.size(if (isStreaming) 13.dp else 16.dp),
                 )
             }
         }
@@ -234,35 +232,41 @@ private fun ModelSelectorPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
-        color = ChatTheme.colors.surfaceRecessed,
-        border = BorderStroke(1.dp, ChatTheme.colors.borderSubtle),
+    Box(
         modifier = modifier
-            .height(ChatTactileTokens.composerControl)
+            .height(ChatTactileTokens.minimumTouchTarget)
+            .widthIn(min = ChatTactileTokens.minimumTouchTarget)
+            .clickable(onClick = onClick)
             .semantics { contentDescription = "切换模型" },
+        contentAlignment = Alignment.Center,
     ) {
-        Row(
-            modifier = Modifier.padding(start = 11.dp, end = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Surface(
+            modifier = Modifier.height(ChatTactileTokens.composerControl),
+            shape = CircleShape,
+            color = ChatTheme.colors.surfaceRecessed,
+            border = BorderStroke(1.dp, ChatTheme.colors.borderSubtle),
         ) {
-            Text(
-                text = modelName,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                color = ChatTheme.colors.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = 118.dp),
-            )
-            Spacer(Modifier.width(3.dp))
-            Icon(
-                imageVector = Icons.Default.KeyboardArrowDown,
-                contentDescription = null,
-                modifier = Modifier.size(15.dp),
-                tint = ChatTheme.colors.textTertiary,
-            )
+            Row(
+                modifier = Modifier.padding(start = 9.dp, end = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = modelName,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = ChatTheme.colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 118.dp),
+                )
+                Spacer(Modifier.width(3.dp))
+                Icon(
+                    imageVector = Icons.Default.KeyboardArrowDown,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = ChatTheme.colors.textTertiary,
+                )
+            }
         }
     }
 }
